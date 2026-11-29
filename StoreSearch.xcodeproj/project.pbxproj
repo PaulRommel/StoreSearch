@@ -7,20 +7,20 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A0E5B54130BC947D000357B7 /* SearchResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0E5B54030BC947D000357B7 /* SearchResult.swift */; };
+		A0E5B54330BC9487000357B7 /* SearchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0E5B54230BC9487000357B7 /* SearchViewController.swift */; };
 		A0EE0E6A30BC90C300D52F2A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0EE0E6930BC90C300D52F2A /* AppDelegate.swift */; };
 		A0EE0E6C30BC90C300D52F2A /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0EE0E6B30BC90C300D52F2A /* SceneDelegate.swift */; };
-		A0EE0E6E30BC90C300D52F2A /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0EE0E6D30BC90C300D52F2A /* ViewController.swift */; };
-		A0EE0E7130BC90C300D52F2A /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A0EE0E6F30BC90C300D52F2A /* Main.storyboard */; };
 		A0EE0E7330BC90C500D52F2A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A0EE0E7230BC90C500D52F2A /* Assets.xcassets */; };
 		A0EE0E7630BC90C500D52F2A /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A0EE0E7430BC90C500D52F2A /* LaunchScreen.storyboard */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A0E5B54030BC947D000357B7 /* SearchResult.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchResult.swift; sourceTree = "<group>"; };
+		A0E5B54230BC9487000357B7 /* SearchViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchViewController.swift; sourceTree = "<group>"; };
 		A0EE0E6630BC90C300D52F2A /* StoreSearch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StoreSearch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A0EE0E6930BC90C300D52F2A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		A0EE0E6B30BC90C300D52F2A /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		A0EE0E6D30BC90C300D52F2A /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-		A0EE0E7030BC90C300D52F2A /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		A0EE0E7230BC90C500D52F2A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A0EE0E7530BC90C500D52F2A /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		A0EE0E7730BC90C500D52F2A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -56,10 +56,10 @@
 		A0EE0E6830BC90C300D52F2A /* StoreSearch */ = {
 			isa = PBXGroup;
 			children = (
+				A0E5B54230BC9487000357B7 /* SearchViewController.swift */,
+				A0E5B54030BC947D000357B7 /* SearchResult.swift */,
 				A0EE0E6930BC90C300D52F2A /* AppDelegate.swift */,
 				A0EE0E6B30BC90C300D52F2A /* SceneDelegate.swift */,
-				A0EE0E6D30BC90C300D52F2A /* ViewController.swift */,
-				A0EE0E6F30BC90C300D52F2A /* Main.storyboard */,
 				A0EE0E7230BC90C500D52F2A /* Assets.xcassets */,
 				A0EE0E7430BC90C500D52F2A /* LaunchScreen.storyboard */,
 				A0EE0E7730BC90C500D52F2A /* Info.plist */,
@@ -127,7 +127,6 @@
 			files = (
 				A0EE0E7630BC90C500D52F2A /* LaunchScreen.storyboard in Resources */,
 				A0EE0E7330BC90C500D52F2A /* Assets.xcassets in Resources */,
-				A0EE0E7130BC90C300D52F2A /* Main.storyboard in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -138,8 +137,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A0EE0E6E30BC90C300D52F2A /* ViewController.swift in Sources */,
+				A0E5B54330BC9487000357B7 /* SearchViewController.swift in Sources */,
 				A0EE0E6A30BC90C300D52F2A /* AppDelegate.swift in Sources */,
+				A0E5B54130BC947D000357B7 /* SearchResult.swift in Sources */,
 				A0EE0E6C30BC90C300D52F2A /* SceneDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -147,14 +147,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
-		A0EE0E6F30BC90C300D52F2A /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				A0EE0E7030BC90C300D52F2A /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
 		A0EE0E7430BC90C500D52F2A /* LaunchScreen.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
@@ -292,7 +284,6 @@
 				INFOPLIST_FILE = StoreSearch/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -320,7 +311,6 @@
 				INFOPLIST_FILE = StoreSearch/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
