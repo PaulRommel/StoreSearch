@@ -19,7 +19,6 @@ class SearchViewController: UIViewController {
 
     private let searchBar = UISearchBar()
     private let tableView = UITableView(frame: .zero, style: .plain)
-
     private let toolbar = UIToolbar()
     private let segmentedControl = UISegmentedControl(items: ["All", "Music", "Software", "E-books"])
     private var searchResults = [SearchResult]()
@@ -37,10 +36,6 @@ class SearchViewController: UIViewController {
         searchBar.placeholder = "App name, artist, song, album, e-book"
         searchBar.barTintColor = UIColor(named: "SearchBar")
 
-        segmentedControl.selectedSegmentIndex = 0
-        segmentedControl.addTarget(self, action: #selector(segmentChanged(_:)), for: .valueChanged)
-        toolbar.setItems([UIBarButtonItem(customView: segmentedControl)], animated: false)
-
         tableView.dataSource = self
         tableView.delegate = self
         tableView.keyboardDismissMode = .interactive
@@ -49,7 +44,12 @@ class SearchViewController: UIViewController {
         tableView.register(NothingFoundCell.self, forCellReuseIdentifier: TableView.CellIdentifiers.nothingFoundCell)
         tableView.register(LoadingCell.self, forCellReuseIdentifier: TableView.CellIdentifiers.loadingCell)
         tableView.rowHeight = 80
+
+        segmentedControl.selectedSegmentIndex = 0
+        segmentedControl.addTarget(self, action: #selector(segmentChanged(_:)), for: .valueChanged)
+
         tableView.contentInset = UIEdgeInsets(top: 91, left: 0, bottom: 0, right: 0)
+
         searchBar.becomeFirstResponder()
     }
 
@@ -57,6 +57,8 @@ class SearchViewController: UIViewController {
         view.addSubview(tableView)
         view.addSubview(searchBar)
         view.addSubview(toolbar)
+
+        toolbar.addSubview(segmentedControl)
     }
 
     private func setupConstraints() {
@@ -68,6 +70,7 @@ class SearchViewController: UIViewController {
         let guide = view.safeAreaLayoutGuide
 
         NSLayoutConstraint.activate([
+
             tableView.topAnchor.constraint(equalTo: view.topAnchor),
             tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
@@ -147,7 +150,7 @@ class SearchViewController: UIViewController {
             let session = URLSession.shared
 
             dataTask = session.dataTask(with: url) { data, response, error in
-
+                
                 if let error = error as NSError?, error.code == -999 {
                     return // Search was cancelled
                 } else if let httpResponse = response as? HTTPURLResponse,
