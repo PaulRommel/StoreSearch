@@ -29,11 +29,17 @@ class SearchViewController: UIViewController {
 
         searchBar.delegate = self
         searchBar.placeholder = "App name, artist, song, album, e-book"
+        // Глава 33 "Change the look of the app": собственный цвет-ассет
+        // SearchBar вместо системного синего тона строки поиска.
         searchBar.barTintColor = UIColor(named: "SearchBar")
 
         tableView.dataSource = self
         tableView.delegate = self
         tableView.keyboardDismissMode = .interactive
+
+        // Глава 33: вместо регистрации nib-файлов регистрируем сами классы
+        // ячеек — эффект тот же (dequeueReusableCell сам создаёт экземпляр,
+        // если свободного для переиспользования нет).
         tableView.register(SearchResultCell.self, forCellReuseIdentifier: TableView.CellIdentifiers.searchResultCell)
         tableView.register(NothingFoundCell.self, forCellReuseIdentifier: TableView.CellIdentifiers.nothingFoundCell)
         tableView.rowHeight = 80
@@ -63,6 +69,48 @@ class SearchViewController: UIViewController {
             searchBar.trailingAnchor.constraint(equalTo: guide.trailingAnchor)
         ])
     }
+
+    // MARK: - Helper Methods
+
+    func iTunesURL(searchText: String) -> URL {
+        let encodedText = searchText.addingPercentEncoding(withAllowedCharacters: CharacterSet.urlQueryAllowed)!
+        let urlString = String(format: "https://itunes.apple.com/search?term=%@", encodedText)
+        let url = URL(string: urlString)
+        return url!
+    }
+
+    func performStoreRequest(with url: URL) -> Data? {
+        do {
+            return try Data(contentsOf: url)
+        } catch {
+            print("Download Error: \(error.localizedDescription)")
+            showNetworkError()
+            return nil
+        }
+    }
+
+    func parse(data: Data) -> [SearchResult] {
+        do {
+            let decoder = JSONDecoder()
+            let result = try decoder.decode(ResultArray.self, from: data)
+            return result.results
+        } catch {
+            print("JSON Error: \(error)")
+            return []
+        }
+    }
+
+    func showNetworkError() {
+        let alert = UIAlertController(
+            title: "Whoops...",
+            message: "There was an error accessing the iTunes Store." +
+                " Please try again.",
+            preferredStyle: .alert)
+
+        let action = UIAlertAction(title: "OK", style: .default, handler: nil)
+        alert.addAction(action)
+        present(alert, animated: true, completion: nil)
+    }
 }
 
 // MARK: - Search Bar Delegate
@@ -70,21 +118,20 @@ extension SearchViewController: UISearchBarDelegate {
 
     func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
 
-        searchBar.resignFirstResponder()
+        if !searchBar.text!.isEmpty {
+            searchBar.resignFirstResponder()
 
-        searchResults = []
+            hasSearched = true
+            searchResults = []
 
-        if searchBar.text! != "justin bieber" {
-            for i in 0...2 {
-                let searchResult = SearchResult()
-                searchResult.name = String(format: "Fake Result %d for", i)
-                searchResult.artistName = searchBar.text!
-                searchResults.append(searchResult)
+            let url = iTunesURL(searchText: searchBar.text!)
+            if let data = performStoreRequest(with: url) {
+                searchResults = parse(data: data)
+                searchResults.sort(by: <)
             }
-        }
 
-        hasSearched = true
-        tableView.reloadData()
+            tableView.reloadData()
+        }
     }
 
     func position(for bar: UIBarPositioning) -> UIBarPosition {
@@ -119,7 +166,15 @@ extension SearchViewController: UITableViewDelegate, UITableViewDataSource {
 
             let searchResult = searchResults[indexPath.row]
             cell.nameLabel.text = searchResult.name
-            cell.artistNameLabel.text = searchResult.artistName
+
+            if searchResult.artist.isEmpty {
+                cell.artistNameLabel.text = "Unknown"
+            } else {
+                cell.artistNameLabel.text = String(
+                    format: "%@ (%@)",
+                    searchResult.artist,
+                    searchResult.type)
+            }
             return cell
         }
     }
