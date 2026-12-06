@@ -13,6 +13,8 @@ class SearchResultCell: UITableViewCell {
     let artistNameLabel = UILabel()
     let artworkImageView = UIImageView()
 
+    var downloadTask: URLSessionDownloadTask?
+
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         setupViews()
@@ -68,5 +70,29 @@ class SearchResultCell: UITableViewCell {
         let selectedView = UIView(frame: .zero)
         selectedView.backgroundColor = UIColor(named: "SearchBar")?.withAlphaComponent(0.5)
         selectedBackgroundView = selectedView
+    }
+
+    // MARK: - Helper Methods
+
+    func configure(for result: SearchResult) {
+        nameLabel.text = result.name
+
+        if result.artist.isEmpty {
+            artistNameLabel.text = "Unknown"
+        } else {
+            artistNameLabel.text = String(format: "%@ (%@)", result.artist, result.type)
+        }
+
+        let config = UIImage.SymbolConfiguration(weight: .thin)
+        artworkImageView.image = UIImage(systemName: "square", withConfiguration: config)
+        if let smallURL = URL(string: result.imageSmall) {
+            downloadTask = artworkImageView.loadImage(url: smallURL)
+        }
+    }
+
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        downloadTask?.cancel()
+        downloadTask = nil
     }
 }

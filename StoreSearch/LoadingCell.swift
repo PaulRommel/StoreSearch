@@ -2,17 +2,13 @@
 //  LoadingCell.swift
 //  StoreSearch
 //
+//  Created by Павел Попов on 29.11.2026.
+//
 
 import UIKit
 
-// Глава 35 "The activity indicator": в книге это отдельный .xib с лейблом
-// "Loading…" и UIActivityIndicatorView внутри UIStackView. Без nib — то же
-// самое кодом: UIStackView с лейблом и спиннером, отцентрованный в ячейке
-// через Auto Layout.
 class LoadingCell: UITableViewCell {
 
-    // Тег 100 — так же, как в книге: по нему потом находят спиннер через
-    // cell.viewWithTag(100), а не через IBOutlet (его тут просто нет).
     private static let spinnerTag = 100
 
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {

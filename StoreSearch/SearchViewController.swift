@@ -20,9 +20,12 @@ class SearchViewController: UIViewController {
     private let searchBar = UISearchBar()
     private let tableView = UITableView(frame: .zero, style: .plain)
 
+    private let toolbar = UIToolbar()
+    private let segmentedControl = UISegmentedControl(items: ["All", "Music", "Software", "E-books"])
     private var searchResults = [SearchResult]()
     private var hasSearched = false
     private var isLoading = false
+    private var dataTask: URLSessionDataTask?
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -34,6 +37,10 @@ class SearchViewController: UIViewController {
         searchBar.placeholder = "App name, artist, song, album, e-book"
         searchBar.barTintColor = UIColor(named: "SearchBar")
 
+        segmentedControl.selectedSegmentIndex = 0
+        segmentedControl.addTarget(self, action: #selector(segmentChanged(_:)), for: .valueChanged)
+        toolbar.setItems([UIBarButtonItem(customView: segmentedControl)], animated: false)
+
         tableView.dataSource = self
         tableView.delegate = self
         tableView.keyboardDismissMode = .interactive
@@ -42,20 +49,21 @@ class SearchViewController: UIViewController {
         tableView.register(NothingFoundCell.self, forCellReuseIdentifier: TableView.CellIdentifiers.nothingFoundCell)
         tableView.register(LoadingCell.self, forCellReuseIdentifier: TableView.CellIdentifiers.loadingCell)
         tableView.rowHeight = 80
-
-        tableView.contentInset = UIEdgeInsets(top: 51, left: 0, bottom: 0, right: 0)
-
+        tableView.contentInset = UIEdgeInsets(top: 91, left: 0, bottom: 0, right: 0)
         searchBar.becomeFirstResponder()
     }
 
     private func setupViews() {
         view.addSubview(tableView)
         view.addSubview(searchBar)
+        view.addSubview(toolbar)
     }
 
     private func setupConstraints() {
         tableView.translatesAutoresizingMaskIntoConstraints = false
         searchBar.translatesAutoresizingMaskIntoConstraints = false
+        toolbar.translatesAutoresizingMaskIntoConstraints = false
+        segmentedControl.translatesAutoresizingMaskIntoConstraints = false
 
         let guide = view.safeAreaLayoutGuide
 
@@ -67,27 +75,32 @@ class SearchViewController: UIViewController {
 
             searchBar.topAnchor.constraint(equalTo: guide.topAnchor),
             searchBar.leadingAnchor.constraint(equalTo: guide.leadingAnchor),
-            searchBar.trailingAnchor.constraint(equalTo: guide.trailingAnchor)
+            searchBar.trailingAnchor.constraint(equalTo: guide.trailingAnchor),
+
+            toolbar.topAnchor.constraint(equalTo: searchBar.bottomAnchor),
+            toolbar.leadingAnchor.constraint(equalTo: guide.leadingAnchor),
+            toolbar.trailingAnchor.constraint(equalTo: guide.trailingAnchor),
+
+            segmentedControl.widthAnchor.constraint(equalTo: toolbar.widthAnchor, constant: -16)
         ])
     }
 
     // MARK: - Helper Methods
 
-    func iTunesURL(searchText: String) -> URL {
+    func iTunesURL(searchText: String, category: Int) -> URL {
+        let kind: String
+        switch category {
+        case 1: kind = "musicTrack"
+        case 2: kind = "software"
+        case 3: kind = "ebook"
+        default: kind = ""
+        }
+
         let encodedText = searchText.addingPercentEncoding(withAllowedCharacters: CharacterSet.urlQueryAllowed)!
-        let urlString = String(format: "https://itunes.apple.com/search?term=%@&limit=200", encodedText)
+        let urlString = "https://itunes.apple.com/search?" +
+            "term=\(encodedText)&limit=200&entity=\(kind)"
         let url = URL(string: urlString)
         return url!
-    }
-
-    func performStoreRequest(with url: URL) -> Data? {
-        do {
-            return try Data(contentsOf: url)
-        } catch {
-            print("Download Error: \(error.localizedDescription)")
-            showNetworkError()
-            return nil
-        }
     }
 
     func parse(data: Data) -> [SearchResult] {
@@ -114,15 +127,12 @@ class SearchViewController: UIViewController {
             self.present(alert, animated: true, completion: nil)
         }
     }
-}
 
-// MARK: - Search Bar Delegate
-extension SearchViewController: UISearchBarDelegate {
-
-    func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
-
+    private func performSearch() {
         if !searchBar.text!.isEmpty {
             searchBar.resignFirstResponder()
+
+            dataTask?.cancel()
 
             isLoading = true
             tableView.reloadData()
@@ -130,21 +140,49 @@ extension SearchViewController: UISearchBarDelegate {
             hasSearched = true
             searchResults = []
 
-            let queue = DispatchQueue.global()
-            let url = iTunesURL(searchText: searchBar.text!)
+            let url = iTunesURL(
+                searchText: searchBar.text!,
+                category: segmentedControl.selectedSegmentIndex)
 
-            queue.async {
-                if let data = self.performStoreRequest(with: url) {
+            let session = URLSession.shared
+
+            dataTask = session.dataTask(with: url) { data, response, error in
+
+                if let error = error as NSError?, error.code == -999 {
+                    return // Search was cancelled
+                } else if let httpResponse = response as? HTTPURLResponse,
+                    httpResponse.statusCode == 200, let data = data {
                     self.searchResults = self.parse(data: data)
                     self.searchResults.sort(by: <)
+
+                    DispatchQueue.main.async {
+                        self.isLoading = false
+                        self.tableView.reloadData()
+                    }
+                    return
                 }
 
                 DispatchQueue.main.async {
+                    self.hasSearched = false
                     self.isLoading = false
                     self.tableView.reloadData()
+                    self.showNetworkError()
                 }
             }
+            dataTask?.resume()
         }
+    }
+
+    @objc private func segmentChanged(_ sender: UISegmentedControl) {
+        performSearch()
+    }
+}
+
+// MARK: - Search Bar Delegate
+extension SearchViewController: UISearchBarDelegate {
+
+    func searchBarSearchButtonClicked(_ searchBar: UISearchBar) {
+        performSearch()
     }
 
     func position(for bar: UIBarPositioning) -> UIBarPosition {
@@ -190,16 +228,7 @@ extension SearchViewController: UITableViewDelegate, UITableViewDataSource {
                 for: indexPath) as! SearchResultCell
 
             let searchResult = searchResults[indexPath.row]
-            cell.nameLabel.text = searchResult.name
-
-            if searchResult.artist.isEmpty {
-                cell.artistNameLabel.text = "Unknown"
-            } else {
-                cell.artistNameLabel.text = String(
-                    format: "%@ (%@)",
-                    searchResult.artist,
-                    searchResult.type)
-            }
+            cell.configure(for: searchResult)
             return cell
         }
     }
