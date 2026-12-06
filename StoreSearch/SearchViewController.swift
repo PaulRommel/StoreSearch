@@ -13,13 +13,16 @@ class SearchViewController: UIViewController {
         struct CellIdentifiers {
             static let searchResultCell = "SearchResultCell"
             static let nothingFoundCell = "NothingFoundCell"
+            static let loadingCell = "LoadingCell"
         }
     }
 
     private let searchBar = UISearchBar()
     private let tableView = UITableView(frame: .zero, style: .plain)
+
     private var searchResults = [SearchResult]()
     private var hasSearched = false
+    private var isLoading = false
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -29,21 +32,19 @@ class SearchViewController: UIViewController {
 
         searchBar.delegate = self
         searchBar.placeholder = "App name, artist, song, album, e-book"
-        // Глава 33 "Change the look of the app": собственный цвет-ассет
-        // SearchBar вместо системного синего тона строки поиска.
         searchBar.barTintColor = UIColor(named: "SearchBar")
 
         tableView.dataSource = self
         tableView.delegate = self
         tableView.keyboardDismissMode = .interactive
 
-        // Глава 33: вместо регистрации nib-файлов регистрируем сами классы
-        // ячеек — эффект тот же (dequeueReusableCell сам создаёт экземпляр,
-        // если свободного для переиспользования нет).
         tableView.register(SearchResultCell.self, forCellReuseIdentifier: TableView.CellIdentifiers.searchResultCell)
         tableView.register(NothingFoundCell.self, forCellReuseIdentifier: TableView.CellIdentifiers.nothingFoundCell)
+        tableView.register(LoadingCell.self, forCellReuseIdentifier: TableView.CellIdentifiers.loadingCell)
         tableView.rowHeight = 80
+
         tableView.contentInset = UIEdgeInsets(top: 51, left: 0, bottom: 0, right: 0)
+
         searchBar.becomeFirstResponder()
     }
 
@@ -74,7 +75,7 @@ class SearchViewController: UIViewController {
 
     func iTunesURL(searchText: String) -> URL {
         let encodedText = searchText.addingPercentEncoding(withAllowedCharacters: CharacterSet.urlQueryAllowed)!
-        let urlString = String(format: "https://itunes.apple.com/search?term=%@", encodedText)
+        let urlString = String(format: "https://itunes.apple.com/search?term=%@&limit=200", encodedText)
         let url = URL(string: urlString)
         return url!
     }
@@ -101,15 +102,17 @@ class SearchViewController: UIViewController {
     }
 
     func showNetworkError() {
-        let alert = UIAlertController(
-            title: "Whoops...",
-            message: "There was an error accessing the iTunes Store." +
-                " Please try again.",
-            preferredStyle: .alert)
+        DispatchQueue.main.async {
+            let alert = UIAlertController(
+                title: "Whoops...",
+                message: "There was an error accessing the iTunes Store." +
+                    " Please try again.",
+                preferredStyle: .alert)
 
-        let action = UIAlertAction(title: "OK", style: .default, handler: nil)
-        alert.addAction(action)
-        present(alert, animated: true, completion: nil)
+            let action = UIAlertAction(title: "OK", style: .default, handler: nil)
+            alert.addAction(action)
+            self.present(alert, animated: true, completion: nil)
+        }
     }
 }
 
@@ -121,16 +124,26 @@ extension SearchViewController: UISearchBarDelegate {
         if !searchBar.text!.isEmpty {
             searchBar.resignFirstResponder()
 
+            isLoading = true
+            tableView.reloadData()
+
             hasSearched = true
             searchResults = []
 
+            let queue = DispatchQueue.global()
             let url = iTunesURL(searchText: searchBar.text!)
-            if let data = performStoreRequest(with: url) {
-                searchResults = parse(data: data)
-                searchResults.sort(by: <)
-            }
 
-            tableView.reloadData()
+            queue.async {
+                if let data = self.performStoreRequest(with: url) {
+                    self.searchResults = self.parse(data: data)
+                    self.searchResults.sort(by: <)
+                }
+
+                DispatchQueue.main.async {
+                    self.isLoading = false
+                    self.tableView.reloadData()
+                }
+            }
         }
     }
 
@@ -144,7 +157,9 @@ extension SearchViewController: UISearchBarDelegate {
 extension SearchViewController: UITableViewDelegate, UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        if !hasSearched {
+        if isLoading {
+            return 1
+        } else if !hasSearched {
             return 0
         } else if searchResults.count == 0 {
             return 1
@@ -154,6 +169,16 @@ extension SearchViewController: UITableViewDelegate, UITableViewDataSource {
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+
+        if isLoading {
+            let cell = tableView.dequeueReusableCell(
+                withIdentifier: TableView.CellIdentifiers.loadingCell,
+                for: indexPath)
+
+            let spinner = cell.viewWithTag(100) as! UIActivityIndicatorView
+            spinner.startAnimating()
+            return cell
+        }
 
         if searchResults.count == 0 {
             return tableView.dequeueReusableCell(
@@ -185,7 +210,7 @@ extension SearchViewController: UITableViewDelegate, UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, willSelectRowAt indexPath: IndexPath) -> IndexPath? {
 
-        if searchResults.count == 0 {
+        if searchResults.count == 0 || isLoading {
             return nil
         } else {
             return indexPath
