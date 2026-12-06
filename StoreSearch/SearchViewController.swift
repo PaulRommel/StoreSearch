@@ -2,7 +2,7 @@
 //  SearchViewController.swift
 //  StoreSearch
 //
-//  Created by Павел Попов on 29.11.2026.
+//  Created by Павел Попов on 06.12.2026.
 //
 
 import UIKit
@@ -39,12 +39,11 @@ class SearchViewController: UIViewController {
         tableView.dataSource = self
         tableView.delegate = self
         tableView.keyboardDismissMode = .interactive
-
         tableView.register(SearchResultCell.self, forCellReuseIdentifier: TableView.CellIdentifiers.searchResultCell)
         tableView.register(NothingFoundCell.self, forCellReuseIdentifier: TableView.CellIdentifiers.nothingFoundCell)
         tableView.register(LoadingCell.self, forCellReuseIdentifier: TableView.CellIdentifiers.loadingCell)
         tableView.rowHeight = 80
-
+        
         segmentedControl.selectedSegmentIndex = 0
         segmentedControl.addTarget(self, action: #selector(segmentChanged(_:)), for: .valueChanged)
 
@@ -57,7 +56,7 @@ class SearchViewController: UIViewController {
         view.addSubview(tableView)
         view.addSubview(searchBar)
         view.addSubview(toolbar)
-
+        
         toolbar.addSubview(segmentedControl)
     }
 
@@ -84,7 +83,9 @@ class SearchViewController: UIViewController {
             toolbar.leadingAnchor.constraint(equalTo: guide.leadingAnchor),
             toolbar.trailingAnchor.constraint(equalTo: guide.trailingAnchor),
 
-            segmentedControl.widthAnchor.constraint(equalTo: toolbar.widthAnchor, constant: -16)
+            segmentedControl.leadingAnchor.constraint(equalTo: toolbar.leadingAnchor, constant: 8),
+            segmentedControl.trailingAnchor.constraint(equalTo: toolbar.trailingAnchor, constant: -8),
+            segmentedControl.centerYAnchor.constraint(equalTo: toolbar.centerYAnchor)
         ])
     }
 
@@ -150,7 +151,7 @@ class SearchViewController: UIViewController {
             let session = URLSession.shared
 
             dataTask = session.dataTask(with: url) { data, response, error in
-                
+
                 if let error = error as NSError?, error.code == -999 {
                     return // Search was cancelled
                 } else if let httpResponse = response as? HTTPURLResponse,
@@ -238,6 +239,10 @@ extension SearchViewController: UITableViewDelegate, UITableViewDataSource {
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
+
+        let detailViewController = DetailViewController()
+        detailViewController.searchResult = searchResults[indexPath.row]
+        present(detailViewController, animated: true, completion: nil)
     }
 
     func tableView(_ tableView: UITableView, willSelectRowAt indexPath: IndexPath) -> IndexPath? {

@@ -2,7 +2,7 @@
 //  UIImageView+DownloadImage.swift
 //  StoreSearch
 //
-//  Created by Павел Попов on 29.11.2026.
+//  Created by Павел Попов on 06.12.2026.
 //
 
 import UIKit
@@ -26,7 +26,6 @@ extension UIImageView {
                 }
             }
         }
-
         downloadTask.resume()
         return downloadTask
     }

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A00B532830C5A4AE0048B434 /* DetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00B532730C5A4AE0048B434 /* DetailViewController.swift */; };
 		A0232F3430C59C2B00678E8C /* LoadingCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0232F3330C59C2A00678E8C /* LoadingCell.swift */; };
 		A0232F3630C59E6700678E8C /* UIImageView+DownloadImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0232F3530C59E6700678E8C /* UIImageView+DownloadImage.swift */; };
 		A0CA3D9830C47B1E00265084 /* NothingFoundCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0CA3D9730C47B1E00265084 /* NothingFoundCell.swift */; };
@@ -20,6 +21,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		A00B532730C5A4AE0048B434 /* DetailViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DetailViewController.swift; sourceTree = "<group>"; };
 		A0232F3330C59C2A00678E8C /* LoadingCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LoadingCell.swift; sourceTree = "<group>"; };
 		A0232F3530C59E6700678E8C /* UIImageView+DownloadImage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIImageView+DownloadImage.swift"; sourceTree = "<group>"; };
 		A0CA3D9730C47B1E00265084 /* NothingFoundCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = NothingFoundCell.swift; sourceTree = "<group>"; };
@@ -64,6 +66,7 @@
 		A0EE0E6830BC90C300D52F2A /* StoreSearch */ = {
 			isa = PBXGroup;
 			children = (
+				A00B532730C5A4AE0048B434 /* DetailViewController.swift */,
 				A0232F3530C59E6700678E8C /* UIImageView+DownloadImage.swift */,
 				A0232F3330C59C2A00678E8C /* LoadingCell.swift */,
 				A0CA3D9930C47B2800265084 /* SearchResultCell.swift */,
@@ -149,6 +152,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A00B532830C5A4AE0048B434 /* DetailViewController.swift in Sources */,
 				A0E5B54330BC9487000357B7 /* SearchViewController.swift in Sources */,
 				A0EE0E6A30BC90C300D52F2A /* AppDelegate.swift in Sources */,
 				A0CA3D9830C47B1E00265084 /* NothingFoundCell.swift in Sources */,
