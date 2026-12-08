@@ -25,6 +25,15 @@ class DetailViewController: UIViewController {
     var searchResult: SearchResult!
     var downloadTask: URLSessionDownloadTask?
 
+    override init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
+        super.init(nibName: nibNameOrNil, bundle: nibBundleOrNil)
+        transitioningDelegate = self
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -41,31 +50,41 @@ class DetailViewController: UIViewController {
         if searchResult != nil {
             updateUI()
         }
+
+        view.backgroundColor = UIColor.clear
+        let dimmingView = GradientView(frame: CGRect.zero)
+        dimmingView.frame = view.bounds
+        dimmingView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        view.insertSubview(dimmingView, at: 0)
     }
 
     private func setupViews() {
 
-        view.backgroundColor = UIColor.white.withAlphaComponent(0.5)
-
         popupView.backgroundColor = UIColor(named: "DetailBG")
         view.addSubview(popupView)
 
-        let closeConfig = UIImage.SymbolConfiguration(pointSize: 22)
+        let closeConfig = UIImage.SymbolConfiguration(pointSize: 22, weight: .regular, scale: .small)
         closeButton.setImage(UIImage(systemName: "xmark.circle.fill", withConfiguration: closeConfig), for: .normal)
         closeButton.tintColor = UIColor(named: "AccentColor")
         closeButton.addTarget(self, action: #selector(close), for: .touchUpInside)
 
         artworkImageView.contentMode = .scaleAspectFit
 
-        nameLabel.font = UIFont.boldSystemFont(ofSize: 20)
-        nameLabel.adjustsFontSizeToFitWidth = true
-        nameLabel.minimumScaleFactor = 0.5
+        nameLabel.font = UIFont.preferredFont(forTextStyle: .headline)
+        nameLabel.adjustsFontForContentSizeCategory = true
+        nameLabel.numberOfLines = 0
         nameLabel.textAlignment = .center
 
+        artistNameLabel.font = UIFont.preferredFont(forTextStyle: .subheadline)
+        artistNameLabel.adjustsFontForContentSizeCategory = true
         artistNameLabel.textAlignment = .center
 
         kindTitleLabel.text = "Type:"
         genreTitleLabel.text = "Genre:"
+        for label in [kindTitleLabel, genreTitleLabel, kindLabel, genreLabel] {
+            label.font = UIFont.preferredFont(forTextStyle: .caption1)
+            label.adjustsFontForContentSizeCategory = true
+        }
         for label in [kindTitleLabel, genreTitleLabel] {
             label.textColor = UIColor(named: "ArtistName")
             label.setContentHuggingPriority(UILayoutPriority(252), for: .horizontal)
@@ -79,13 +98,14 @@ class DetailViewController: UIViewController {
         priceConfig.contentInsets = NSDirectionalEdgeInsets(top: 4, leading: 16, bottom: 4, trailing: 16)
         priceConfig.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
             var outgoing = incoming
-            outgoing.font = UIFont.boldSystemFont(ofSize: 20)
+            outgoing.font = UIFontMetrics(forTextStyle: .headline).scaledFont(for: UIFont.boldSystemFont(ofSize: 20))
             return outgoing
         }
         priceButton.configuration = priceConfig
         priceButton.addTarget(self, action: #selector(openInStore), for: .touchUpInside)
 
         let imageWrapper = UIStackView(arrangedSubviews: [artworkImageView])
+        imageWrapper.axis = .vertical
         imageWrapper.alignment = .center
 
         let column1 = UIStackView(arrangedSubviews: [kindTitleLabel, genreTitleLabel])
@@ -101,6 +121,7 @@ class DetailViewController: UIViewController {
         grid.spacing = 8
 
         let priceWrapper = UIStackView(arrangedSubviews: [priceButton])
+        priceWrapper.axis = .vertical
         priceWrapper.alignment = .trailing
 
         mainStack.addArrangedSubview(imageWrapper)
@@ -125,8 +146,10 @@ class DetailViewController: UIViewController {
 
             popupView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             popupView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-            popupView.widthAnchor.constraint(equalToConstant: 280),
-            popupView.heightAnchor.constraint(equalToConstant: 280),
+            popupView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 32),
+            popupView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -32),
+            popupView.topAnchor.constraint(greaterThanOrEqualTo: view.topAnchor, constant: 16),
+            popupView.bottomAnchor.constraint(lessThanOrEqualTo: view.bottomAnchor, constant: -16),
 
             mainStack.topAnchor.constraint(equalTo: popupView.topAnchor, constant: 16),
             mainStack.leadingAnchor.constraint(equalTo: popupView.leadingAnchor, constant: 16),
@@ -198,5 +221,23 @@ extension DetailViewController: UIGestureRecognizerDelegate {
 
     func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
         return (touch.view === self.view)
+    }
+}
+
+// MARK: - Transitioning Delegate
+extension DetailViewController: UIViewControllerTransitioningDelegate {
+
+    func animationController(
+        forPresented presented: UIViewController,
+        presenting: UIViewController,
+        source: UIViewController
+    ) -> UIViewControllerAnimatedTransitioning? {
+        return BounceAnimationController()
+    }
+
+    func animationController(
+        forDismissed dismissed: UIViewController
+    ) -> UIViewControllerAnimatedTransitioning? {
+        return SlideOutAnimationController()
     }
 }
