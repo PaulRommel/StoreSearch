@@ -148,12 +148,14 @@ class DetailViewController: UIViewController {
         mainStack.translatesAutoresizingMaskIntoConstraints = false
         artworkImageView.translatesAutoresizingMaskIntoConstraints = false
 
+        let horizontalMargin: CGFloat = traitCollection.verticalSizeClass == .compact ? 150 : 32
+
         NSLayoutConstraint.activate([
 
             popupView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             popupView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-            popupView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 32),
-            popupView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -32),
+            popupView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: horizontalMargin),
+            popupView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -horizontalMargin),
             popupView.topAnchor.constraint(greaterThanOrEqualTo: view.topAnchor, constant: 16),
             popupView.bottomAnchor.constraint(lessThanOrEqualTo: view.bottomAnchor, constant: -16),
 

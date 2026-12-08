@@ -12,7 +12,7 @@ class LandscapeViewController: UIViewController {
     private let scrollView = UIScrollView()
     private let pageControl = UIPageControl()
 
-    var searchResults = [SearchResult]()
+    var search: Search!
 
     private var firstTime = true
     private var downloads = [URLSessionDownloadTask]()
@@ -46,11 +46,69 @@ class LandscapeViewController: UIViewController {
 
         if firstTime {
             firstTime = false
-            tileButtons(searchResults)
+
+            switch search.state {
+            case .notSearchedYet:
+                break
+            case .loading:
+                showSpinner()
+            case .noResults:
+                showNothingFoundLabel()
+            case .results(let list):
+                tileButtons(list)
+            }
+        }
+    }
+
+    // MARK: - Public Methods
+
+    func searchResultsReceived() {
+        hideSpinner()
+
+        switch search.state {
+        case .notSearchedYet, .loading:
+            break
+        case .noResults:
+            showNothingFoundLabel()
+        case .results(let list):
+            tileButtons(list)
         }
     }
 
     // MARK: - Private Methods
+
+    private func showSpinner() {
+        let spinner = UIActivityIndicatorView(style: .large)
+        spinner.center = CGPoint(
+            x: scrollView.bounds.midX + 0.5,
+            y: scrollView.bounds.midY + 0.5)
+        spinner.tag = 1000
+        view.addSubview(spinner)
+        spinner.startAnimating()
+    }
+
+    private func hideSpinner() {
+        view.viewWithTag(1000)?.removeFromSuperview()
+    }
+
+    private func showNothingFoundLabel() {
+        let label = UILabel(frame: CGRect.zero)
+        label.text = "Nothing Found"
+        label.textColor = UIColor.label
+        label.backgroundColor = UIColor.clear
+
+        label.sizeToFit()
+
+        var rect = label.frame
+        rect.size.width = ceil(rect.size.width / 2) * 2
+        rect.size.height = ceil(rect.size.height / 2) * 2
+        label.frame = rect
+
+        label.center = CGPoint(
+            x: scrollView.bounds.midX,
+            y: scrollView.bounds.midY)
+        view.addSubview(label)
+    }
 
     private func tileButtons(_ searchResults: [SearchResult]) {
         let itemWidth: CGFloat = 94
@@ -76,7 +134,7 @@ class LandscapeViewController: UIViewController {
         var row = 0
         var column = 0
         var x = marginX
-        for result in searchResults {
+        for (index, result) in searchResults.enumerated() {
             let button = UIButton(type: .custom)
             button.backgroundColor = UIColor.white
             button.layer.cornerRadius = 10
@@ -88,6 +146,9 @@ class LandscapeViewController: UIViewController {
                 y: marginY + CGFloat(row) * itemHeight + paddingVert,
                 width: buttonWidth,
                 height: buttonHeight)
+
+            button.tag = 2000 + index
+            button.addTarget(self, action: #selector(buttonPressed(_:)), for: .touchUpInside)
 
             scrollView.addSubview(button)
 
@@ -143,6 +204,15 @@ class LandscapeViewController: UIViewController {
                     y: 0)
             },
             completion: nil)
+    }
+
+    @objc private func buttonPressed(_ sender: UIButton) {
+        guard case .results(let list) = search.state else { return }
+
+        let searchResult = list[sender.tag - 2000]
+        let detailViewController = DetailViewController()
+        detailViewController.searchResult = searchResult
+        present(detailViewController, animated: true, completion: nil)
     }
 
     deinit {

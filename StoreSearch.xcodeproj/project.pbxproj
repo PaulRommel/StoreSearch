@@ -12,6 +12,7 @@
 		A0D6BE4C0C675B518851AC86 /* SlideOutAnimationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A08DADD3B562F41EC693DB0B /* SlideOutAnimationController.swift */; };
 		A0F3C1B29D4E6A7850123ABC /* LandscapeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F3C1B29D4E6A7850123DEF /* LandscapeViewController.swift */; };
 		A0F3C1B29D4E6A7850124ABC /* FadeOutAnimationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F3C1B29D4E6A7850124DEF /* FadeOutAnimationController.swift */; };
+		A0F3C1B29D4E6A7850125ABC /* Search.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F3C1B29D4E6A7850125DEF /* Search.swift */; };
 		A00B532830C5A4AE0048B434 /* DetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00B532730C5A4AE0048B434 /* DetailViewController.swift */; };
 		A0232F3430C59C2B00678E8C /* LoadingCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0232F3330C59C2A00678E8C /* LoadingCell.swift */; };
 		A0232F3630C59E6700678E8C /* UIImageView+DownloadImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0232F3530C59E6700678E8C /* UIImageView+DownloadImage.swift */; };
@@ -31,6 +32,7 @@
 		A08DADD3B562F41EC693DB0B /* SlideOutAnimationController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SlideOutAnimationController.swift; sourceTree = "<group>"; };
 		A0F3C1B29D4E6A7850123DEF /* LandscapeViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LandscapeViewController.swift; sourceTree = "<group>"; };
 		A0F3C1B29D4E6A7850124DEF /* FadeOutAnimationController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FadeOutAnimationController.swift; sourceTree = "<group>"; };
+		A0F3C1B29D4E6A7850125DEF /* Search.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Search.swift; sourceTree = "<group>"; };
 		A00B532730C5A4AE0048B434 /* DetailViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DetailViewController.swift; sourceTree = "<group>"; };
 		A0232F3330C59C2A00678E8C /* LoadingCell.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LoadingCell.swift; sourceTree = "<group>"; };
 		A0232F3530C59E6700678E8C /* UIImageView+DownloadImage.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "UIImageView+DownloadImage.swift"; sourceTree = "<group>"; };
@@ -79,6 +81,7 @@
 				A00B532730C5A4AE0048B434 /* DetailViewController.swift */,
 				A0F3C1B29D4E6A7850123DEF /* LandscapeViewController.swift */,
 				A0F3C1B29D4E6A7850124DEF /* FadeOutAnimationController.swift */,
+				A0F3C1B29D4E6A7850125DEF /* Search.swift */,
 				A0D1B14F28C192203A71E6C0 /* GradientView.swift */,
 				A068AA5FA8E8FD807150F35C /* BounceAnimationController.swift */,
 				A08DADD3B562F41EC693DB0B /* SlideOutAnimationController.swift */,
@@ -170,6 +173,7 @@
 				A00B532830C5A4AE0048B434 /* DetailViewController.swift in Sources */,
 				A0F3C1B29D4E6A7850123ABC /* LandscapeViewController.swift in Sources */,
 				A0F3C1B29D4E6A7850124ABC /* FadeOutAnimationController.swift in Sources */,
+				A0F3C1B29D4E6A7850125ABC /* Search.swift in Sources */,
 				A03ECD17DD6B9F018B485113 /* GradientView.swift in Sources */,
 				A0DE7638AECC3B2C529DA62A /* BounceAnimationController.swift in Sources */,
 				A0D6BE4C0C675B518851AC86 /* SlideOutAnimationController.swift in Sources */,
