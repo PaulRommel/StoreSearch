@@ -22,8 +22,14 @@ class DetailViewController: UIViewController {
     private let genreLabel = UILabel()
     private let priceButton = UIButton(type: .system)
 
+    enum AnimationStyle {
+        case slide
+        case fade
+    }
+
     var searchResult: SearchResult!
     var downloadTask: URLSessionDownloadTask?
+    var dismissStyle = AnimationStyle.fade
 
     override init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
         super.init(nibName: nibNameOrNil, bundle: nibBundleOrNil)
@@ -167,6 +173,7 @@ class DetailViewController: UIViewController {
     // MARK: - Actions
 
     @objc private func close() {
+        dismissStyle = .slide
         dismiss(animated: true, completion: nil)
     }
 
@@ -238,6 +245,11 @@ extension DetailViewController: UIViewControllerTransitioningDelegate {
     func animationController(
         forDismissed dismissed: UIViewController
     ) -> UIViewControllerAnimatedTransitioning? {
-        return SlideOutAnimationController()
+        switch dismissStyle {
+        case .slide:
+            return SlideOutAnimationController()
+        case .fade:
+            return FadeOutAnimationController()
+        }
     }
 }
