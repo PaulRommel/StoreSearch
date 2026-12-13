@@ -15,7 +15,7 @@ class NothingFoundCell: UITableViewCell {
         selectionStyle = .none
 
         let label = UILabel()
-        label.text = "Nothing Found"
+        label.text = NSLocalizedString("Nothing Found", comment: "Landscape: no results label")
         label.font = UIFont.systemFont(ofSize: 15)
         label.textColor = UIColor(named: "ArtistName")
         label.translatesAutoresizingMaskIntoConstraints = false

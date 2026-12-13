@@ -78,9 +78,14 @@ class SearchResultCell: UITableViewCell {
         nameLabel.text = result.name
 
         if result.artist.isEmpty {
-            artistNameLabel.text = "Unknown"
+            artistNameLabel.text = NSLocalizedString("Unknown", comment: "Unknown")
         } else {
-            artistNameLabel.text = String(format: "%@ (%@)", result.artist, result.type)
+            artistNameLabel.text = String(
+                format: NSLocalizedString(
+                    "ARTIST_NAME_LABEL_FORMAT",
+                    comment: "Format for artist name label"),
+                result.artist,
+                result.type)
         }
 
         let config = UIImage.SymbolConfiguration(weight: .thin)

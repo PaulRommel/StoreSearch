@@ -1,0 +1,74 @@
+/* Localized kind: Album */
+"Album" = "Album";
+
+/* Localized kind: Software */
+"App" = "App";
+
+/* Localized kind: Audio Book */
+"Audio Book" = "Audio Book";
+
+/* Localized kind: Book */
+"Book" = "Book";
+
+/* Localized kind: E-Book */
+"E-Book" = "E-Book";
+
+/* Localized kind: Feature Movie */
+"Movie" = "Movie";
+
+/* Localized kind: Music Video */
+"Music Video" = "Music Video";
+
+/* Localized kind: Podcast */
+"Podcast" = "Podcast";
+
+/* Localized kind: Song */
+"Song" = "Song";
+
+/* Localized kind: TV Episode */
+"TV Episode" = "TV Episode";
+
+/* Unknown */
+"Unknown" = "Unknown";
+
+/* Price: Free */
+"Free" = "Free";
+
+/* Landscape: no results label */
+"Nothing Found" = "Nothing Found";
+
+/* Format for artist name label */
+"ARTIST_NAME_LABEL_FORMAT" = "%1$@ (%2$@)";
+
+/* Error alert: title */
+"Whoops..." = "Whoops...";
+
+/* Error alert: message */
+"There was an error accessing the iTunes Store. Please try again." = "There was an error accessing the iTunes Store. Please try again.";
+
+/* Error alert: OK button */
+"OK" = "OK";
+
+/* Segment control: All */
+"All" = "All";
+
+/* Segment control: Music */
+"Music" = "Music";
+
+/* Segment control: Software */
+"Software" = "Software";
+
+/* Segment control: E-books */
+"E-books" = "E-books";
+
+/* Search bar placeholder */
+"App name, artist, song, album, e-book" = "App name, artist, song, album, e-book";
+
+/* Detail popup: Type label */
+"Type:" = "Type:";
+
+/* Detail popup: Genre label */
+"Genre:" = "Genre:";
+
+/* Loading cell: spinner label */
+"Loading…" = "Loading…";

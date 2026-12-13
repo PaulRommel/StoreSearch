@@ -17,7 +17,7 @@ class LoadingCell: UITableViewCell {
         selectionStyle = .none
 
         let label = UILabel()
-        label.text = "Loading…"
+        label.text = NSLocalizedString("Loading…", comment: "Loading cell: spinner label")
         label.font = UIFont.systemFont(ofSize: 15)
         label.textColor = UIColor(named: "ArtistName")
 

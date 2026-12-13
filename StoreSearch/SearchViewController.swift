@@ -20,7 +20,12 @@ class SearchViewController: UIViewController {
     private let searchBar = UISearchBar()
     private let tableView = UITableView(frame: .zero, style: .plain)
     private let toolbar = UIToolbar()
-    private let segmentedControl = UISegmentedControl(items: ["All", "Music", "Software", "E-books"])
+    private let segmentedControl = UISegmentedControl(items: [
+        NSLocalizedString("All", comment: "Segment control: All"),
+        NSLocalizedString("Music", comment: "Segment control: Music"),
+        NSLocalizedString("Software", comment: "Segment control: Software"),
+        NSLocalizedString("E-books", comment: "Segment control: E-books")
+    ])
     private let search = Search()
     var landscapeVC: LandscapeViewController?
 
@@ -31,7 +36,9 @@ class SearchViewController: UIViewController {
         setupConstraints()
 
         searchBar.delegate = self
-        searchBar.placeholder = "App name, artist, song, album, e-book"
+        searchBar.placeholder = NSLocalizedString(
+            "App name, artist, song, album, e-book",
+            comment: "Search bar placeholder")
         searchBar.barTintColor = UIColor(named: "SearchBar")
 
         tableView.dataSource = self
@@ -92,12 +99,16 @@ class SearchViewController: UIViewController {
     func showNetworkError() {
         DispatchQueue.main.async {
             let alert = UIAlertController(
-                title: "Whoops...",
-                message: "There was an error accessing the iTunes Store." +
-                    " Please try again.",
+                title: NSLocalizedString("Whoops...", comment: "Error alert: title"),
+                message: NSLocalizedString(
+                    "There was an error accessing the iTunes Store. Please try again.",
+                    comment: "Error alert: message"),
                 preferredStyle: .alert)
 
-            let action = UIAlertAction(title: "OK", style: .default, handler: nil)
+            let action = UIAlertAction(
+                title: NSLocalizedString("OK", comment: "Error alert: OK button"),
+                style: .default,
+                handler: nil)
             alert.addAction(action)
             self.present(alert, animated: true, completion: nil)
         }

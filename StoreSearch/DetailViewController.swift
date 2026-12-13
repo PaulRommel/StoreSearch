@@ -85,8 +85,8 @@ class DetailViewController: UIViewController {
         artistNameLabel.adjustsFontForContentSizeCategory = true
         artistNameLabel.textAlignment = .center
 
-        kindTitleLabel.text = "Type:"
-        genreTitleLabel.text = "Genre:"
+        kindTitleLabel.text = NSLocalizedString("Type:", comment: "Detail popup: Type label")
+        genreTitleLabel.text = NSLocalizedString("Genre:", comment: "Detail popup: Genre label")
         for label in [kindTitleLabel, genreTitleLabel, kindLabel, genreLabel] {
             label.font = UIFont.preferredFont(forTextStyle: .caption1)
             label.adjustsFontForContentSizeCategory = true
@@ -191,7 +191,7 @@ class DetailViewController: UIViewController {
         nameLabel.text = searchResult.name
 
         if searchResult.artist.isEmpty {
-            artistNameLabel.text = "Unknown"
+            artistNameLabel.text = NSLocalizedString("Unknown", comment: "Unknown")
         } else {
             artistNameLabel.text = searchResult.artist
         }
@@ -205,7 +205,7 @@ class DetailViewController: UIViewController {
 
         let priceText: String
         if searchResult.price == 0 {
-            priceText = "Free"
+            priceText = NSLocalizedString("Free", comment: "Price: Free")
         } else if let text = formatter.string(from: searchResult.price as NSNumber) {
             priceText = text
         } else {
