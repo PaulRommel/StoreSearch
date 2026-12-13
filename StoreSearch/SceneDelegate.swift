@@ -11,14 +11,44 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     var window: UIWindow?
 
+    // MARK: - Properties
+
+    var splitVC: UISplitViewController {
+        return window!.rootViewController as! UISplitViewController
+    }
+
+    var searchVC: SearchViewController {
+        let nav = splitVC.viewControllers.first as! UINavigationController
+        return nav.viewControllers.first as! SearchViewController
+    }
+
+    var detailVC: DetailViewController {
+        let nav = splitVC.viewControllers.last as! UINavigationController
+        return nav.viewControllers.first as! DetailViewController
+    }
+
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
-        
+
         guard let windowScene = scene as? UIWindowScene else { return }
-        
+
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = SearchViewController()
+
+        let primaryNav = UINavigationController(rootViewController: SearchViewController())
+        let secondaryNav = UINavigationController(rootViewController: DetailViewController())
+
+        let splitViewController = UISplitViewController()
+        splitViewController.viewControllers = [primaryNav, secondaryNav]
+
+        window.rootViewController = splitViewController
         self.window = window
         window.makeKeyAndVisible()
+
+        searchVC.splitViewDetail = detailVC
+        splitVC.delegate = self
+
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            splitVC.preferredDisplayMode = .oneBesideSecondary
+        }
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
@@ -50,5 +80,19 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
 
+}
+
+// MARK: - Split View Controller Delegate
+extension SceneDelegate: UISplitViewControllerDelegate {
+
+    func splitViewController(
+        _ svc: UISplitViewController,
+        topColumnForCollapsingToProposedTopColumn proposedTopColumn: UISplitViewController.Column
+    ) -> UISplitViewController.Column {
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            return .primary
+        }
+        return proposedTopColumn
+    }
 }
 

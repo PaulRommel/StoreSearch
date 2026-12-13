@@ -1,74 +1,89 @@
 /* Localized kind: Album */
-"Album" = "Album";
+"Album" = "Альбом";
 
 /* Localized kind: Software */
-"App" = "App";
+"App" = "Приложение";
 
 /* Localized kind: Audio Book */
-"Audio Book" = "Audio Book";
+"Audio Book" = "Аудиокнига";
 
 /* Localized kind: Book */
-"Book" = "Book";
+"Book" = "Книга";
 
 /* Localized kind: E-Book */
-"E-Book" = "E-Book";
+"E-Book" = "Электронная книга";
 
 /* Localized kind: Feature Movie */
-"Movie" = "Movie";
+"Movie" = "Фильм";
 
 /* Localized kind: Music Video */
-"Music Video" = "Music Video";
+"Music Video" = "Музыкальное видео";
 
 /* Localized kind: Podcast */
-"Podcast" = "Podcast";
+"Podcast" = "Подкаст";
 
 /* Localized kind: Song */
-"Song" = "Song";
+"Song" = "Песня";
 
 /* Localized kind: TV Episode */
-"TV Episode" = "TV Episode";
+"TV Episode" = "Эпизод сериала";
 
 /* Unknown */
-"Unknown" = "Unknown";
+"Unknown" = "Неизвестно";
 
 /* Price: Free */
-"Free" = "Free";
+"Free" = "Бесплатно";
 
 /* Landscape: no results label */
-"Nothing Found" = "Nothing Found";
+"Nothing Found" = "Ничего не найдено";
 
 /* Format for artist name label */
 "ARTIST_NAME_LABEL_FORMAT" = "%1$@ (%2$@)";
 
 /* Error alert: title */
-"Whoops..." = "Whoops...";
+"Whoops..." = "Упс...";
 
 /* Error alert: message */
-"There was an error accessing the iTunes Store. Please try again." = "There was an error accessing the iTunes Store. Please try again.";
+"There was an error accessing the iTunes Store. Please try again." = "Произошла ошибка при обращении к iTunes Store. Попробуйте ещё раз.";
 
 /* Error alert: OK button */
-"OK" = "OK";
+"OK" = "ОК";
 
 /* Segment control: All */
-"All" = "All";
+"All" = "Все";
 
 /* Segment control: Music */
-"Music" = "Music";
+"Music" = "Музыка";
 
 /* Segment control: Software */
-"Software" = "Software";
+"Software" = "Приложения";
 
 /* Segment control: E-books */
-"E-books" = "E-books";
+"E-books" = "Книги";
 
 /* Search bar placeholder */
-"App name, artist, song, album, e-book" = "App name, artist, song, album, e-book";
+"App name, artist, song, album, e-book" = "Название приложения, исполнитель, песня, альбом, книга";
 
 /* Detail popup: Type label */
-"Type:" = "Type:";
+"Type:" = "Тип:";
 
 /* Detail popup: Genre label */
-"Genre:" = "Genre:";
+"Genre:" = "Жанр:";
 
 /* Loading cell: spinner label */
-"Loading…" = "Loading…";
+"Loading…" = "Загрузка…";
+
+/* split view primary button */
+"Search" = "Поиск";
+
+/* Email subject */
+"Support Request" = "Запрос в поддержку";
+
+/* Menu item: Send Support E-mail */
+"Send Support E-mail" = "Отправить письмо в поддержку";
+
+/* Menu item: Rate This App */
+"Rate This App" = "Оценить приложение";
+
+/* Menu item: About */
+"About" = "О приложении";

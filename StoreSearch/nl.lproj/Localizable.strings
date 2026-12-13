@@ -72,3 +72,18 @@
 
 /* Loading cell: spinner label */
 "Loading…" = "Laden…";
+
+/* split view primary button */
+"Search" = "Zoeken";
+
+/* Email subject */
+"Support Request" = "Ondersteuningsverzoek";
+
+/* Menu item: Send Support E-mail */
+"Send Support E-mail" = "Verstuur ondersteuningsmail";
+
+/* Menu item: Rate This App */
+"Rate This App" = "Beoordeel deze app";
+
+/* Menu item: About */
+"About" = "Over deze app";

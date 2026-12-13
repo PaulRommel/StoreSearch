@@ -24,6 +24,7 @@
 		A0F3C1B29D4E6A7850123ABC /* LandscapeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F3C1B29D4E6A7850123DEF /* LandscapeViewController.swift */; };
 		A0F3C1B29D4E6A7850124ABC /* FadeOutAnimationController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F3C1B29D4E6A7850124DEF /* FadeOutAnimationController.swift */; };
 		A0F3C1B29D4E6A7850125ABC /* Search.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F3C1B29D4E6A7850125DEF /* Search.swift */; };
+		A0F3C1B29D4E6A7850128ABC /* MenuViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F3C1B29D4E6A7850128DEF /* MenuViewController.swift */; };
 		A0F3C1B29D4E6A7850126CBA /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A0F3C1B29D4E6A7850126ABC /* Localizable.strings */; };
 		A0F3C1B29D4E6A7850127CBA /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A0F3C1B29D4E6A7850127ABC /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
@@ -51,6 +52,7 @@
 		A0F3C1B29D4E6A7850123DEF /* LandscapeViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LandscapeViewController.swift; sourceTree = "<group>"; };
 		A0F3C1B29D4E6A7850124DEF /* FadeOutAnimationController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FadeOutAnimationController.swift; sourceTree = "<group>"; };
 		A0F3C1B29D4E6A7850125DEF /* Search.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Search.swift; sourceTree = "<group>"; };
+		A0F3C1B29D4E6A7850128DEF /* MenuViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MenuViewController.swift; sourceTree = "<group>"; };
 		A0F3C1B29D4E6A7850126DEF /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A0F3C1B29D4E6A7850126FED /* nl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = nl; path = nl.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A0F3C1B29D4E6A7850127DEF /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -88,6 +90,7 @@
 			isa = PBXGroup;
 			children = (
 				A00B532730C5A4AE0048B434 /* DetailViewController.swift */,
+				A0F3C1B29D4E6A7850128DEF /* MenuViewController.swift */,
 				A0F3C1B29D4E6A7850123DEF /* LandscapeViewController.swift */,
 				A0F3C1B29D4E6A7850124DEF /* FadeOutAnimationController.swift */,
 				A0F3C1B29D4E6A7850125DEF /* Search.swift */,
@@ -186,6 +189,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A00B532830C5A4AE0048B434 /* DetailViewController.swift in Sources */,
+				A0F3C1B29D4E6A7850128ABC /* MenuViewController.swift in Sources */,
 				A0F3C1B29D4E6A7850123ABC /* LandscapeViewController.swift in Sources */,
 				A0F3C1B29D4E6A7850124ABC /* FadeOutAnimationController.swift in Sources */,
 				A0F3C1B29D4E6A7850125ABC /* Search.swift in Sources */,

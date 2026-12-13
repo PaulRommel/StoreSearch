@@ -6,12 +6,14 @@
 //
 
 import UIKit
+import MessageUI
 
 class DetailViewController: UIViewController {
 
     private let popupView = UIView()
     private let closeButton = UIButton(type: .system)
     private let mainStack = UIStackView()
+    private let grid = UIStackView()
 
     private let artworkImageView = UIImageView()
     private let nameLabel = UILabel()
@@ -22,12 +24,25 @@ class DetailViewController: UIViewController {
     private let genreLabel = UILabel()
     private let priceButton = UIButton(type: .system)
 
+    private var popupLeadingConstraint: NSLayoutConstraint!
+    private var popupTrailingConstraint: NSLayoutConstraint!
+    private var imageWidthConstraint: NSLayoutConstraint!
+    private var imageHeightConstraint: NSLayoutConstraint!
+
     enum AnimationStyle {
         case slide
         case fade
     }
 
-    var searchResult: SearchResult!
+    var isPopUp = false
+
+    var searchResult: SearchResult! {
+        didSet {
+            if isViewLoaded {
+                updateUI()
+            }
+        }
+    }
     var downloadTask: URLSessionDownloadTask?
     var dismissStyle = AnimationStyle.fade
 
@@ -45,23 +60,46 @@ class DetailViewController: UIViewController {
 
         setupViews()
         setupConstraints()
+        applySizeClassStyling()
 
-        popupView.layer.cornerRadius = 10
+        closeButton.isHidden = !isPopUp
 
-        let gestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(close))
-        gestureRecognizer.cancelsTouchesInView = false
-        gestureRecognizer.delegate = self
-        view.addGestureRecognizer(gestureRecognizer)
+        if isPopUp {
+            popupView.layer.cornerRadius = 10
+
+            let gestureRecognizer = UITapGestureRecognizer(target: self, action: #selector(close))
+            gestureRecognizer.cancelsTouchesInView = false
+            gestureRecognizer.delegate = self
+            view.addGestureRecognizer(gestureRecognizer)
+
+            view.backgroundColor = UIColor.clear
+            let dimmingView = GradientView(frame: CGRect.zero)
+            dimmingView.frame = view.bounds
+            dimmingView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            view.insertSubview(dimmingView, at: 0)
+        } else {
+            view.backgroundColor = UIColor.secondarySystemBackground
+            popupView.isHidden = true
+
+            // Popover action button
+            navigationItem.rightBarButtonItem = UIBarButtonItem(
+                barButtonSystemItem: .action,
+                target: self,
+                action: #selector(showPopover(_:)))
+        }
 
         if searchResult != nil {
             updateUI()
         }
+    }
 
-        view.backgroundColor = UIColor.clear
-        let dimmingView = GradientView(frame: CGRect.zero)
-        dimmingView.frame = view.bounds
-        dimmingView.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        view.insertSubview(dimmingView, at: 0)
+    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
+        super.traitCollectionDidChange(previousTraitCollection)
+        guard isViewLoaded else { return }
+        if traitCollection.horizontalSizeClass != previousTraitCollection?.horizontalSizeClass ||
+            traitCollection.verticalSizeClass != previousTraitCollection?.verticalSizeClass {
+            applySizeClassStyling()
+        }
     }
 
     private func setupViews() {
@@ -122,7 +160,8 @@ class DetailViewController: UIViewController {
         column2.axis = .vertical
         column2.spacing = 8
 
-        let grid = UIStackView(arrangedSubviews: [column1, column2])
+        grid.addArrangedSubview(column1)
+        grid.addArrangedSubview(column2)
         grid.axis = .horizontal
         grid.spacing = 8
 
@@ -148,14 +187,17 @@ class DetailViewController: UIViewController {
         mainStack.translatesAutoresizingMaskIntoConstraints = false
         artworkImageView.translatesAutoresizingMaskIntoConstraints = false
 
-        let horizontalMargin: CGFloat = traitCollection.verticalSizeClass == .compact ? 150 : 32
+        popupLeadingConstraint = popupView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 32)
+        popupTrailingConstraint = popupView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -32)
+        imageWidthConstraint = artworkImageView.widthAnchor.constraint(equalToConstant: 100)
+        imageHeightConstraint = artworkImageView.heightAnchor.constraint(equalToConstant: 100)
 
         NSLayoutConstraint.activate([
 
             popupView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             popupView.centerYAnchor.constraint(equalTo: view.centerYAnchor),
-            popupView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: horizontalMargin),
-            popupView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -horizontalMargin),
+            popupLeadingConstraint,
+            popupTrailingConstraint,
             popupView.topAnchor.constraint(greaterThanOrEqualTo: view.topAnchor, constant: 16),
             popupView.bottomAnchor.constraint(lessThanOrEqualTo: view.bottomAnchor, constant: -16),
 
@@ -164,12 +206,45 @@ class DetailViewController: UIViewController {
             mainStack.trailingAnchor.constraint(equalTo: popupView.trailingAnchor, constant: -16),
             mainStack.bottomAnchor.constraint(equalTo: popupView.bottomAnchor, constant: -16),
 
-            artworkImageView.widthAnchor.constraint(equalToConstant: 100),
-            artworkImageView.heightAnchor.constraint(equalToConstant: 100),
+            imageWidthConstraint,
+            imageHeightConstraint,
 
             closeButton.topAnchor.constraint(equalTo: popupView.topAnchor, constant: 8),
             closeButton.trailingAnchor.constraint(equalTo: popupView.trailingAnchor, constant: -8)
         ])
+    }
+
+    private func applySizeClassStyling() {
+        let isRegularRegular = traitCollection.horizontalSizeClass == .regular
+            && traitCollection.verticalSizeClass == .regular
+
+        if isRegularRegular {
+            popupLeadingConstraint.constant = 80
+            popupTrailingConstraint.constant = -80
+            imageWidthConstraint.constant = 180
+            imageHeightConstraint.constant = 180
+            mainStack.spacing = 20
+            grid.spacing = 20
+            nameLabel.font = UIFont.boldSystemFont(ofSize: 28)
+            for label in [artistNameLabel, kindTitleLabel, genreTitleLabel, kindLabel, genreLabel] {
+                label.font = UIFont.systemFont(ofSize: 20)
+            }
+        } else {
+            let horizontalMargin: CGFloat = traitCollection.verticalSizeClass == .compact ? 150 : 32
+            popupLeadingConstraint.constant = horizontalMargin
+            popupTrailingConstraint.constant = -horizontalMargin
+            imageWidthConstraint.constant = 100
+            imageHeightConstraint.constant = 100
+            mainStack.spacing = 0
+            grid.spacing = 8
+            nameLabel.font = UIFont.preferredFont(forTextStyle: .headline)
+            artistNameLabel.font = UIFont.preferredFont(forTextStyle: .subheadline)
+            for label in [kindTitleLabel, genreTitleLabel, kindLabel, genreLabel] {
+                label.font = UIFont.preferredFont(forTextStyle: .caption1)
+            }
+        }
+
+        view.layoutIfNeeded()
     }
 
     // MARK: - Actions
@@ -217,6 +292,19 @@ class DetailViewController: UIViewController {
         if let largeURL = URL(string: searchResult.imageLarge) {
             downloadTask = artworkImageView.loadImage(url: largeURL)
         }
+
+        popupView.isHidden = false
+    }
+
+    @objc func showPopover(_ sender: UIBarButtonItem) {
+        let popover = MenuViewController()
+        popover.modalPresentationStyle = .popover
+        popover.preferredContentSize = CGSize(width: 320, height: 204)
+        if let ppc = popover.popoverPresentationController {
+            ppc.barButtonItem = sender
+        }
+        popover.delegate = self
+        present(popover, animated: true, completion: nil)
     }
 
     deinit {
@@ -253,5 +341,33 @@ extension DetailViewController: UIViewControllerTransitioningDelegate {
         case .fade:
             return FadeOutAnimationController()
         }
+    }
+}
+
+// MARK: - Menu View Controller Delegate
+extension DetailViewController: MenuViewControllerDelegate {
+
+    func menuViewControllerSendEmail(_ controller: MenuViewController) {
+        dismiss(animated: true) {
+            if MFMailComposeViewController.canSendMail() {
+                let controller = MFMailComposeViewController()
+                controller.setSubject(NSLocalizedString("Support Request", comment: "Email subject"))
+                controller.setToRecipients(["support@storesearch-app.example.com"])
+                controller.mailComposeDelegate = self
+                self.present(controller, animated: true, completion: nil)
+            }
+        }
+    }
+}
+
+// MARK: - Mail Compose View Controller Delegate
+extension DetailViewController: MFMailComposeViewControllerDelegate {
+
+    func mailComposeController(
+        _ controller: MFMailComposeViewController,
+        didFinishWith result: MFMailComposeResult,
+        error: Error?
+    ) {
+        dismiss(animated: true, completion: nil)
     }
 }

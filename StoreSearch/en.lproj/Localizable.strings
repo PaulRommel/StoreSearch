@@ -72,3 +72,18 @@
 
 /* Loading cell: spinner label */
 "Loading…" = "Loading…";
+
+/* split view primary button */
+"Search" = "Search";
+
+/* Email subject */
+"Support Request" = "Support Request";
+
+/* Menu item: Send Support E-mail */
+"Send Support E-mail" = "Send Support E-mail";
+
+/* Menu item: Rate This App */
+"Rate This App" = "Rate This App";
+
+/* Menu item: About */
+"About" = "About";

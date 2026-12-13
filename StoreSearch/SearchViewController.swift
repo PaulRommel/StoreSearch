@@ -28,9 +28,12 @@ class SearchViewController: UIViewController {
     ])
     private let search = Search()
     var landscapeVC: LandscapeViewController?
+    weak var splitViewDetail: DetailViewController?
 
     override func viewDidLoad() {
         super.viewDidLoad()
+
+        title = NSLocalizedString("Search", comment: "split view primary button")
 
         setupViews()
         setupConstraints()
@@ -54,7 +57,16 @@ class SearchViewController: UIViewController {
 
         tableView.contentInset = UIEdgeInsets(top: 91, left: 0, bottom: 0, right: 0)
 
-        searchBar.becomeFirstResponder()
+        if UIDevice.current.userInterfaceIdiom != .pad {
+            searchBar.becomeFirstResponder()
+        }
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            navigationController?.navigationBar.isHidden = true
+        }
     }
 
     private func setupViews() {
@@ -140,12 +152,27 @@ class SearchViewController: UIViewController {
 
         switch newCollection.verticalSizeClass {
         case .compact:
-            showLandscape(with: coordinator)
+            if newCollection.horizontalSizeClass == .compact {
+                showLandscape(with: coordinator)
+            }
         case .regular, .unspecified:
             hideLandscape(with: coordinator)
         @unknown default:
             break
         }
+    }
+
+    // MARK: - Private Methods
+
+    private func hidePrimaryPane() {
+        UIView.animate(
+            withDuration: 0.25,
+            animations: {
+                self.splitViewController!.preferredDisplayMode = .secondaryOnly
+            }, completion: { _ in
+                self.splitViewController!.preferredDisplayMode = .automatic
+            }
+        )
     }
 
     func showLandscape(with coordinator: UIViewControllerTransitionCoordinator) {
@@ -252,12 +279,24 @@ extension SearchViewController: UITableViewDelegate, UITableViewDataSource {
     }
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
+        searchBar.resignFirstResponder()
 
-        if case .results(let list) = search.state {
-            let detailViewController = DetailViewController()
-            detailViewController.searchResult = list[indexPath.row]
-            present(detailViewController, animated: true, completion: nil)
+        if view.window!.rootViewController!.traitCollection.horizontalSizeClass == .compact {
+            tableView.deselectRow(at: indexPath, animated: true)
+
+            if case .results(let list) = search.state {
+                let detailViewController = DetailViewController()
+                detailViewController.searchResult = list[indexPath.row]
+                detailViewController.isPopUp = true
+                present(detailViewController, animated: true, completion: nil)
+            }
+        } else {
+            if case .results(let list) = search.state {
+                splitViewDetail?.searchResult = list[indexPath.row]
+            }
+            if splitViewController!.displayMode != .oneBesideSecondary {
+                hidePrimaryPane()
+            }
         }
     }
 
